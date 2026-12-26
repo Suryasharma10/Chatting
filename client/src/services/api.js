@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+const backendUrl = (import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? 'https://chatting-1-f57r.onrender.com' : 'http://localhost:5000')).replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: backendUrl.endsWith('/api') ? backendUrl : `${backendUrl}/api`,
 });
 
 api.interceptors.request.use((config) => {
